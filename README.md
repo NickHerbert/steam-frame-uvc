@@ -2,6 +2,8 @@
 
 Build and install the Linux `uvcvideo` camera driver on a Steam Frame, without Baballonia. The repository also includes a fullscreen USB camera viewer. This is a community project, not a Valve package.
 
+> **Private development repository:** The `raw.githubusercontent.com` commands below require the repository to be public. While it is private, copy the scripts to your Frame or clone the repository using a GitHub account with access, then run `bash install-driver.sh` or `bash install-viewer.sh` there. Do not put a GitHub token in a command or URL to make the public one-liners work.
+
 ## Status and scope
 
 - Tested manually on a Steam Frame running SteamOS `0.6.0`, kernel `7.2.0-g89894458f972`, aarch64. A USB camera (`18ec:5850`) streamed 30 frames through V4L2.
@@ -9,7 +11,7 @@ Build and install the Linux `uvcvideo` camera driver on a Steam Frame, without B
 - It builds Linux 7.2's UVC source against Valve's matching header package. The source and headers are cached in `~/.cache/steam-frame-uvc/`.
 - A SteamOS update that changes the kernel requires rebuilding and reinstalling the modules. Run the installer again after such an update, provided it supports the new kernel and matching headers are available.
 
-## One-line driver install
+## One-line driver install (after the repository is public)
 
 From a terminal **on the Steam Frame**, as the normal `steamos` user:
 
@@ -23,7 +25,7 @@ The script downloads the matching headers via the Frame's configured `pacman` re
 
 ## Viewer
 
-The Frame has `ffplay` and `v4l2-ctl`. Install the viewer launcher as the normal `steamos` user:
+The Frame has `ffplay` and `v4l2-ctl`. After the repository is public, install the viewer launcher as the normal `steamos` user:
 
 ```sh
 curl -fsSLo /tmp/steam-frame-uvc-viewer-install.sh https://raw.githubusercontent.com/NickHerbert/steam-frame-uvc/main/install-viewer.sh && bash /tmp/steam-frame-uvc-viewer-install.sh
