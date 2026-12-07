@@ -1,0 +1,6 @@
+*.ko
+*.o
+*.pkg.tar.zst
+*.tar.xz
+*.part
+work/
