@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -euo pipefail
 
 [[ $EUID -ne 0 ]] || { echo 'Run as your normal steamos user.' >&2; exit 1; }
-command -v ffplay >/dev/null 2>&1 || { echo 'ffplay is required on the Frame.' >&2; exit 1; }
+[[ -x /usr/bin/ffplay ]] || { echo 'ffplay is required on the Frame.' >&2; exit 1; }
 command -v v4l2-ctl >/dev/null 2>&1 || { echo 'v4l2-ctl is required on the Frame.' >&2; exit 1; }
 
 bin_dir=$HOME/.local/bin
@@ -11,7 +11,7 @@ mkdir -p "$bin_dir" "$desktop_dir"
 
 cat > "$bin_dir/steam-frame-uvc-viewer" <<'VIEWER'
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -euo pipefail
 
 device=${FRAME_UVC_DEVICE:-}
 if [[ -z $device ]]; then
@@ -27,7 +27,7 @@ fi
 
 [[ -n $device && -c $device ]] || { echo 'No UVC capture device found. Connect a USB camera.' >&2; exit 1; }
 printf 'Opening %s\n' "$device"
-# Steam's runtime library path can mix its FFmpeg libraries with SteamOS's.
+# Use SteamOS FFmpeg libraries, not Steam's runtime copies.
 exec env -u LD_LIBRARY_PATH /usr/bin/ffplay -hide_banner -loglevel warning -fflags nobuffer -flags low_delay \
   -framedrop -f v4l2 -window_title 'Steam Frame UVC Viewer' -fs -i "$device"
 VIEWER
@@ -43,6 +43,4 @@ Terminal=false
 Categories=AudioVideo;Video;
 DESKTOP
 
-printf 'Viewer installed: %s\n' "$bin_dir/steam-frame-uvc-viewer"
-printf 'Desktop launcher installed: %s\n' "$desktop_dir/steam-frame-uvc-viewer.desktop"
-printf 'In Frame Desktop Mode, right-click Steam Frame UVC Viewer under Multimedia and choose Add to Steam.\n'
+printf 'Viewer installed. In Desktop Mode, right-click Multimedia > Steam Frame UVC Viewer and choose Add to Steam.\n'
