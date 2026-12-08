@@ -1,4 +1,5 @@
 # Steam Frame UVC
+I created this app with help from AI so I could connect an FPV analog receiver to the frame to be able to fly quadcopters. Follow the instructions below to install the drivers needed to run the video player. 
 
 Build and install the Linux `uvcvideo` camera driver on a Steam Frame. The repository also includes a fullscreen USB camera viewer. This is a community project, not a Valve package.
 
