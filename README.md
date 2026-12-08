@@ -2,7 +2,7 @@
 
 Build and install the Linux `uvcvideo` camera driver on a Steam Frame. The repository also includes a fullscreen USB camera viewer. This is a community project, not a Valve package.
 
-> **Private development repository:** The `raw.githubusercontent.com` commands below require the repository to be public. While it is private, copy the scripts to your Frame or clone the repository using a GitHub account with access, then run `bash install-driver.sh` or `bash install-viewer.sh` there. Do not put a GitHub token in a command or URL to make the public one-liners work.
+> **Private development repository:** The `raw.githubusercontent.com` commands below require the repository to be public. While it is private, use [Install from a PC](#install-from-a-pc). Do not put a GitHub token in a command or URL to make the public one-liners work.
 
 ## Status and scope
 
@@ -10,6 +10,24 @@ Build and install the Linux `uvcvideo` camera driver on a Steam Frame. The repos
 - The installer supports the `7.2.0-g*` Frame kernel series only. It checks that Valve's available headers exactly match the installed kernel package and stops otherwise.
 - It builds Linux 7.2's UVC source against Valve's matching header package. The source and headers are cached in `~/.cache/steam-frame-uvc/`.
 - A SteamOS update that changes the kernel requires rebuilding and reinstalling the modules. Run the installer again after such an update, provided it supports the new kernel and matching headers are available.
+
+## Install from a PC
+
+On your PC, open a terminal in the folder containing `install-driver.sh` and `install-viewer.sh`. The saved Desktop folder or an authenticated clone of this repository works while it is private. Replace `FRAME_HOST` below with your Frame's hostname or IP address (for example, `theeyeofcalcifer`):
+
+```sh
+scp install-driver.sh install-viewer.sh steamos@FRAME_HOST:
+ssh steamos@FRAME_HOST
+```
+
+After signing in, run these commands **on the Frame**:
+
+```sh
+bash ~/install-driver.sh
+bash ~/install-viewer.sh
+```
+
+If UVC is already installed, skip the driver command. The driver installer asks for your `sudo` password when it installs the built modules; the viewer installs in your home directory.
 
 ## One-line driver install (after the repository is public)
 
