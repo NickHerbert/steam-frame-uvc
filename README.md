@@ -1,6 +1,6 @@
 # Steam Frame UVC
 
-Build and install the Linux `uvcvideo` camera driver on a Steam Frame, without Baballonia. The repository also includes a fullscreen USB camera viewer. This is a community project, not a Valve package.
+Build and install the Linux `uvcvideo` camera driver on a Steam Frame. The repository also includes a fullscreen USB camera viewer. This is a community project, not a Valve package.
 
 > **Private development repository:** The `raw.githubusercontent.com` commands below require the repository to be public. While it is private, copy the scripts to your Frame or clone the repository using a GitHub account with access, then run `bash install-driver.sh` or `bash install-viewer.sh` there. Do not put a GitHub token in a command or URL to make the public one-liners work.
 
