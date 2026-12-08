@@ -45,4 +45,4 @@ DESKTOP
 
 printf 'Viewer installed: %s\n' "$bin_dir/steam-frame-uvc-viewer"
 printf 'Desktop launcher installed: %s\n' "$desktop_dir/steam-frame-uvc-viewer.desktop"
-printf 'Add the launcher as a non-Steam game to open it on a SteamVR virtual screen.\n'
+printf 'In Frame Desktop Mode, right-click Steam Frame UVC Viewer under Multimedia and choose Add to Steam.\n'
