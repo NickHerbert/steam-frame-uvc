@@ -27,7 +27,8 @@ fi
 
 [[ -n $device && -c $device ]] || { echo 'No UVC capture device found. Connect a USB camera.' >&2; exit 1; }
 printf 'Opening %s\n' "$device"
-exec ffplay -hide_banner -loglevel warning -fflags nobuffer -flags low_delay \
+# Steam's runtime library path can mix its FFmpeg libraries with SteamOS's.
+exec env -u LD_LIBRARY_PATH /usr/bin/ffplay -hide_banner -loglevel warning -fflags nobuffer -flags low_delay \
   -framedrop -f v4l2 -window_title 'Steam Frame UVC Viewer' -fs -i "$device"
 VIEWER
 chmod 0755 "$bin_dir/steam-frame-uvc-viewer"

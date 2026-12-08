@@ -31,9 +31,9 @@ The Frame has `ffplay` and `v4l2-ctl`. After the repository is public, install t
 curl -fsSLo /tmp/steam-frame-uvc-viewer-install.sh https://raw.githubusercontent.com/NickHerbert/steam-frame-uvc/main/install-viewer.sh && bash /tmp/steam-frame-uvc-viewer-install.sh
 ```
 
-It installs `~/.local/bin/steam-frame-uvc-viewer` and a desktop launcher in `~/.local/share/applications/`. The viewer locates the first UVC **video capture** node and opens it fullscreen with `ffplay`. Set `FRAME_UVC_DEVICE=/dev/video24` to choose a specific camera.
+It installs `~/.local/bin/steam-frame-uvc-viewer` and a desktop launcher in `~/.local/share/applications/`. The viewer locates the first UVC **video capture** node and opens it fullscreen with `ffplay`. It clears Steam's `LD_LIBRARY_PATH` for the `ffplay` process so Steam's FFmpeg libraries do not conflict with SteamOS's. Set `FRAME_UVC_DEVICE=/dev/video24` to choose a specific camera.
 
-To get the SteamVR theater-style virtual screen, add **Steam Frame UVC Viewer** as a non-Steam game in the Frame's Steam desktop client, then launch it from the Steam library. A flat app launched from the library appears on a virtual screen; the Frame's normal controls can move and resize that screen. See [FrameGrab's description of this behavior](https://github.com/RxVreality/FrameGrab#how-it-works). The viewer itself is a simple flat video window, not a native OpenXR application.
+To get the SteamVR theater-style virtual screen, add `/home/steamos/.local/bin/steam-frame-uvc-viewer` as a non-Steam game in the Frame's Steam desktop client, then launch it from the Steam library. The desktop launcher also appears in the Linux Multimedia menu. A flat app launched from the library appears on a virtual screen; the Frame's normal controls can move and resize that screen. See [FrameGrab's description of this behavior](https://github.com/RxVreality/FrameGrab#how-it-works). The viewer itself is a simple flat video window, not a native OpenXR application.
 
 ## Verify
 
