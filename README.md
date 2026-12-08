@@ -1,20 +1,27 @@
 # Steam Frame UVC
-I created this app with help from AI so I could connect an FPV analog receiver to the frame to be able to fly quadcopters. Follow the instructions below to install the drivers needed to run the video player. 
+
+I created this app with help from AI so I could connect an FPV analog receiver to the frame to be able to fly quadcopters. Follow the instructions below to install the drivers needed to run the video player.
 
 Build and install the Linux `uvcvideo` camera driver on a Steam Frame. The repository also includes a fullscreen USB camera viewer. This is a community project, not a Valve package.
-
-> **Private development repository:** The `raw.githubusercontent.com` commands below require the repository to be public. While it is private, use [Install from a PC](#install-from-a-pc). Do not put a GitHub token in a command or URL to make the public one-liners work.
 
 ## Status and scope
 
 - Tested manually on a Steam Frame running SteamOS `0.6.0`, kernel `7.2.0-g89894458f972`, aarch64. A USB camera (`18ec:5850`) streamed 30 frames through V4L2.
+- The automated driver installer has not yet been tested end to end on a fresh Frame.
 - The installer supports the `7.2.0-g*` Frame kernel series only. It checks that Valve's available headers exactly match the installed kernel package and stops otherwise.
 - It builds Linux 7.2's UVC source against Valve's matching header package. The source and headers are cached in `~/.cache/steam-frame-uvc/`.
 - A SteamOS update that changes the kernel requires rebuilding and reinstalling the modules. Run the installer again after such an update, provided it supports the new kernel and matching headers are available.
 
 ## Install from a PC
 
-On your PC, open a terminal in the folder containing `install-driver.sh` and `install-viewer.sh`. The saved Desktop folder or an authenticated clone of this repository works while it is private. Replace `FRAME_HOST` below with your Frame's hostname or IP address (for example, `theeyeofcalcifer`):
+On your PC, clone this repository and enter its folder:
+
+```sh
+git clone https://github.com/NickHerbert/steam-frame-uvc.git
+cd steam-frame-uvc
+```
+
+Replace `FRAME_HOST` below with your Frame's hostname or IP address:
 
 ```sh
 scp install-driver.sh install-viewer.sh steamos@FRAME_HOST:
@@ -30,7 +37,7 @@ bash ~/install-viewer.sh
 
 If UVC is already installed, skip the driver command. The driver installer asks for your `sudo` password when it installs the built modules; the viewer installs in your home directory.
 
-## One-line driver install (after the repository is public)
+## One-line driver install
 
 From a terminal **on the Steam Frame**, as the normal `steamos` user:
 
@@ -44,7 +51,7 @@ The script downloads the matching headers via the Frame's configured `pacman` re
 
 ## Viewer
 
-The Frame has `ffplay` and `v4l2-ctl`. After the repository is public, install the viewer launcher as the normal `steamos` user:
+The Frame has `ffplay` and `v4l2-ctl`. Install the viewer launcher as the normal `steamos` user:
 
 ```sh
 curl -fsSLo /tmp/steam-frame-uvc-viewer-install.sh https://raw.githubusercontent.com/NickHerbert/steam-frame-uvc/main/install-viewer.sh && bash /tmp/steam-frame-uvc-viewer-install.sh
