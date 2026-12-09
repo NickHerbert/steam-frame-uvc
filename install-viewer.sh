@@ -13,6 +13,23 @@ cat > "$bin_dir/steam-frame-uvc-viewer" <<'VIEWER'
 #!/usr/bin/env bash
 set -euo pipefail
 
+show_error() {
+  local message=$1
+  printf '%s\n' "$message" >&2
+  if command -v kdialog >/dev/null 2>&1; then
+    env -u LD_LIBRARY_PATH kdialog --error "$message" --title 'Steam Frame UVC Viewer' || true
+  elif command -v zenity >/dev/null 2>&1; then
+    env -u LD_LIBRARY_PATH zenity --error --title='Steam Frame UVC Viewer' --text="$message" || true
+  elif command -v yad >/dev/null 2>&1; then
+    env -u LD_LIBRARY_PATH yad --error --title='Steam Frame UVC Viewer' --text="$message" || true
+  elif command -v xmessage >/dev/null 2>&1; then
+    env -u LD_LIBRARY_PATH xmessage -center "$message" || true
+  elif command -v notify-send >/dev/null 2>&1; then
+    env -u LD_LIBRARY_PATH notify-send 'Steam Frame UVC Viewer' "$message" || true
+  fi
+  exit 1
+}
+
 device=${FRAME_UVC_DEVICE:-}
 if [[ -z $device ]]; then
   for candidate in /dev/video*; do
@@ -25,7 +42,7 @@ if [[ -z $device ]]; then
   done
 fi
 
-[[ -n $device && -c $device ]] || { echo 'No UVC capture device found. Connect a USB camera.' >&2; exit 1; }
+[[ -n $device && -c $device ]] || show_error 'No UVC camera found. Connect a USB camera and try again.'
 printf 'Opening %s\n' "$device"
 # Use SteamOS FFmpeg libraries, not Steam's runtime copies.
 exec env -u LD_LIBRARY_PATH /usr/bin/ffplay -hide_banner -loglevel warning -fflags nobuffer -flags low_delay \
